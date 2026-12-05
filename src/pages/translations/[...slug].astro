@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import TranslationLayout from '../../layouts/TranslationLayout.astro';
+import { ARTICLE_MAP } from '../../data/articles';
+import { getPublishedTranslations, type TranslationEntry } from '../../utils/translations';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedTranslations();
+  return entries
+    .filter((entry) => Boolean(ARTICLE_MAP[entry.data.articleId]))
+    .map((entry) => ({
+      params: { slug: entry.id },
+      props: { entry },
+    }));
+}
+
+interface Props {
+  entry: TranslationEntry;
+}
+
+const { entry } = Astro.props;
+const article = ARTICLE_MAP[entry.data.articleId];
+const { Content, headings } = await render(entry);
+---
+
+<TranslationLayout
+  article={article}
+  translationTitle={entry.data.title}
+  translationType={entry.data.translationType}
+  summary={entry.data.summary}
+  translator={entry.data.translator}
+  updatedAt={entry.data.updatedAt}
+  headings={headings}
+>
+  <Content />
+</TranslationLayout>

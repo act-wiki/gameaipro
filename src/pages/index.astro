@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ARTICLES } from '../data/articles';
+import { BOOKS } from '../data/books';
+import { getTranslationMap } from '../utils/translations';
+import { withBase } from '../utils/url';
+
+const translationMap = await getTranslationMap();
+
+const BADGES = [
+  {
+    alt: '游戏AI',
+    src: 'https://img.shields.io/badge/游戏AI-blue.svg?style=flat',
+  },
+  {
+    alt: '作者-jskyzero',
+    src: 'https://img.shields.io/badge/作者-jskyzero-brightgreen.svg?style=flat',
+  },
+  {
+    alt: '日期-2026/12/06',
+    src: 'https://img.shields.io/badge/日期-2026%2F12%2F06-brightgreen.svg?style=flat',
+  },
+];
+---
+
+<BaseLayout
+  title="GameAIPro 简明中文索引"
+  description="本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。"
+  activeNav="catalog"
+>
+  <h1 class="doc-title">GameAIPro 简明中文索引</h1>
+
+  <div class="badges-row" aria-label="项目徽章">
+    {BADGES.map((b) => <img src={b.src} alt={b.alt} loading="lazy" />)}
+    <a
+      href="https://hits.dwyl.com/jskyzero/gameaipro"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img
+        src="https://hits.dwyl.com/jskyzero/gameaipro.svg?style=flat"
+        alt="HitCount"
+        loading="lazy"
+      />
+    </a>
+  </div>
+
+  <p class="intro-text">
+    本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。
+  </p>
+
+  <nav class="quick-nav" aria-label="卷册快速跳转">
+    {
+      BOOKS.map((book, idx) => (
+        <>
+          {idx > 0 && <span class="quick-nav-sep">·</span>}
+          <a href={`#${book.id}`}>
+            {book.title} ({book.chapterCount})
+          </a>
+        </>
+      ))
+    }
+    <span class="quick-nav-sep">·</span>
+    <a href="#qa">问答环节</a>
+    {
+      translationMap.size > 0 && (
+        <>
+          <span class="quick-nav-sep">·</span>
+          <a href={withBase('translations/')}>
+            译文专栏 ({translationMap.size})
+          </a>
+        </>
+      )
+    }
+  </nav>
+
+  {
+    BOOKS.map((book) => {
+      const bookArticles = ARTICLES.filter((a) => a.bookId === book.id);
+      return (
+        <section id={book.id} class="book-section">
+          <div class="book-heading-row">
+            <h2>{book.title}</h2>
+            {book.introResources.length > 0 && (
+              <div class="book-intros">
+                {book.introResources.map((res) => (
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`${book.title} ${res.labelEn}`}
+                  >
+                    {res.labelZh}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="table-wrap">
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th class="col-index">编号</th>
+                  <th class="col-section">技术类别</th>
+                  <th>原文链接</th>
+                  <th class="col-note">备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bookArticles.map((article) => {
+                  const translation = translationMap.get(article.id);
+                  const tooltip = `${article.titleEn} — ${article.authors.join(', ')}`;
+                  return (
+                    <tr>
+                      <td class="col-index">{article.chapter}</td>
+                      <td class="col-section">{article.sectionCn}</td>
+                      <td>
+                        <a
+                          href={article.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={tooltip}
+                        >
+                          {article.titleZh}
+                        </a>
+                        {article.demoCodeUrl && (
+                          <>
+                            <span class="demo-sep">, </span>
+                            <a
+                              href={article.demoCodeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="demo-link"
+                            >
+                              Demo
+                            </a>
+                          </>
+                        )}
+                        {translation && (
+                          <a
+                            href={withBase(`translations/${translation.id}/`)}
+                            class="trans-pill"
+                          >
+                            译文
+                          </a>
+                        )}
+                      </td>
+                      <td class="col-note">{article.note ?? ''}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section id="qa" class="qa-section">
+    <h2>问答环节</h2>
+    <ul>
+      <li>
+        本文基于什么开源协议？
+        <ul>
+          <li>具体文章与版权皆归 GameAIPro 所有，本文仅做内容索引。</li>
+          <li>
+            本内容基于{' '}
+            <a
+              href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CC BY-NC-SA 4.0
+            </a>{' '}
+            协议发布。
+          </li>
+        </ul>
+      </li>
+      <li>
+        觉得有更好的翻译？
+        <ul>
+          <li>
+            可直接修改 <code>src/data/articles.ts</code> 对应的内容。
+          </li>
+          <li>
+            请提{' '}
+            <a
+              href="https://github.com/jskyzero/GameAIPro/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Issues
+            </a>{' '}
+            或者{' '}
+            <a
+              href="https://github.com/jskyzero/GameAIPro/pulls"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pull Requests
+            </a>{' '}
+            来合入。
+          </li>
+        </ul>
+      </li>
+      <li>
+        如何支持本项目？
+        <ul>
+          <li>分享给身边的人。</li>
+          <li>
+            <a
+              href="https://github.com/jskyzero/GameAIPro"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              点个 Star 吧！
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>参考</h2>
+    <ul>
+      <li>
+        <a
+          href="https://www.gameaipro.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GameAIPro 官网
+        </a>
+      </li>
+    </ul>
+
+    <p class="enjoy-line">Enjoy :)</p>
+  </section>
+</BaseLayout>

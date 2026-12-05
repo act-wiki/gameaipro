@@ -1,0 +1,103 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { BOOK_MAP } from '../data/books';
+import type { Article } from '../data/articles';
+import { withBase } from '../utils/url';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  article: Article;
+  translationTitle: string;
+  translationType: 'full' | 'summary';
+  summary: string;
+  translator: string;
+  updatedAt: Date;
+  headings: HeadingItem[];
+}
+
+const {
+  article,
+  translationTitle,
+  translationType,
+  summary,
+  translator,
+  updatedAt,
+  headings,
+} = Astro.props;
+
+const book = BOOK_MAP[article.bookId];
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const formattedDate = updatedAt.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title={`${translationTitle} — GameAIPro 简明中文索引`}
+  description={summary}
+  activeNav="translations"
+>
+  <div class="translation-shell">
+    <article>
+      <div class="prose-header">
+        <div class="prose-meta">
+          <span class="meta-pill">
+            {book.title} · 第 {article.chapter} 章
+          </span>
+          <span class="meta-pill">{article.sectionCn}</span>
+          <span class="meta-pill">
+            {translationType === 'full' ? '完整翻译' : '大意翻译'}
+          </span>
+        </div>
+
+        <h1>{translationTitle}</h1>
+        <p class="prose-en">原文：{article.titleEn}</p>
+        <p class="prose-authors">
+          作者：{article.authors.join(', ')} · 译校：{translator} · 更新：{formattedDate}
+        </p>
+
+        <div class="prose-links">
+          <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer">
+            原文 PDF ↗
+          </a>
+          {
+            article.demoCodeUrl && (
+              <a
+                href={article.demoCodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Demo 源码 ↗
+              </a>
+            )
+          }
+          <a href={withBase('/')}>← 返回中文索引</a>
+        </div>
+      </div>
+
+      <div class="prose-content">
+        <slot />
+      </div>
+    </article>
+
+    <aside class="toc-sidebar" aria-label="文章目录">
+      <h2 class="toc-title">本文目录</h2>
+      {
+        tocHeadings.length > 0 ? (
+          <ul class="toc-list">
+            {tocHeadings.map((h) => (
+              <li class={`toc-item-depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p style="margin: 0; color: var(--text-muted);">暂无子标题目录</p>
+        )
+      }
+    </aside>
+  </div>
+</BaseLayout>
