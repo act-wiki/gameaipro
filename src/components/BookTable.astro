@@ -1,0 +1,82 @@
+---
+import type { Article } from '../data/articles';
+import type { BookMeta } from '../data/books';
+import type { TranslationEntry } from '../utils/translations';
+import { withBase } from '../utils/url';
+
+interface Props {
+  book: BookMeta;
+  articles: Article[];
+  translationMap: Map<string, TranslationEntry>;
+}
+
+const { book, articles, translationMap } = Astro.props;
+---
+
+<section id={book.id} class="book-section">
+  <h2>{book.title}</h2>
+
+  <div class="table-wrap">
+    <table class="catalog-table">
+      <thead>
+        <tr>
+          <th class="col-index">编号</th>
+          <th class="col-section">技术类别</th>
+          <th>原文链接</th>
+          <th class="col-note">备注</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          articles.map((article) => {
+            const translation = translationMap.get(article.id);
+            const tooltip = `${article.titleEn} — ${article.authors.join(', ')}`;
+            return (
+              <tr>
+                <td class="col-index">{article.chapter}</td>
+                <td class="col-section">{article.sectionCn}</td>
+                <td>
+                  <a
+                    href={article.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={tooltip}
+                  >
+                    {article.titleZh}
+                  </a>
+                  {article.demoCodeUrl && (
+                    <>
+                      <span class="demo-sep">, </span>
+                      <a
+                        href={article.demoCodeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="demo-link"
+                      >
+                        Demo
+                      </a>
+                    </>
+                  )}
+                </td>
+                <td class="col-note">
+                  {translation && (
+                    <a
+                      href={withBase(`translations/${translation.id}/`)}
+                      class="trans-pill"
+                    >
+                      {translation.data.translationType === 'full'
+                        ? '完整翻译'
+                        : '大意翻译'}
+                    </a>
+                  )}
+                  {translation && article.note ? ' ' : ''}
+                  {article.note ?? ''}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

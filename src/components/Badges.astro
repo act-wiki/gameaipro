@@ -1,0 +1,31 @@
+---
+const BADGES = [
+  {
+    alt: '游戏AI',
+    src: 'https://img.shields.io/badge/游戏AI-blue.svg?style=flat',
+  },
+  {
+    alt: '作者-jskyzero',
+    src: 'https://img.shields.io/badge/作者-jskyzero-brightgreen.svg?style=flat',
+  },
+  {
+    alt: '日期-2026/12/06',
+    src: 'https://img.shields.io/badge/日期-2026%2F12%2F06-brightgreen.svg?style=flat',
+  },
+];
+---
+
+<div class="badges-row" aria-label="项目徽章">
+  {BADGES.map((b) => <img src={b.src} alt={b.alt} loading="lazy" />)}
+  <a
+    href="https://hits.dwyl.com/jskyzero/gameaipro"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="https://hits.dwyl.com/jskyzero/gameaipro.svg?style=flat"
+      alt="HitCount"
+      loading="lazy"
+    />
+  </a>
+</div>

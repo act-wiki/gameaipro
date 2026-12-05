@@ -2,7 +2,15 @@
 
 本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。
 
-目前已从 Jekyll 迁移至 **Astro 5** 纯静态站点架构，保留原有简洁的单栏表格排版与 `master` 分支 Git 历史，并预留二期动作游戏文章 Markdown 译文专栏（`src/content/translations/`）。
+目前已从 Jekyll 迁移至 **Astro 5** 纯静态站点架构，采用「Markdown 文档片段 + Astro 模板组件」的轻量结构，保留原有简洁单栏表格排版与 `master` 分支 Git 历史，并预留二期动作游戏文章 Markdown 译文专栏（`src/content/translations/`）。
+
+## 目录结构与模板分工
+
+- `src/markdown/`：页面纯 Markdown 文案片段（`intro.md`、`footer.md`），直接导入页面渲染，修改文案无需改 HTML
+- `src/components/`：对应 Jekyll `_includes/` 的可复用组件（`Badges.astro`、`BookTable.astro`、`CatalogTables.astro`）
+- `src/layouts/`：对应 Jekyll `_layouts/` 的共享页面骨架（`BaseLayout.astro`、`TranslationLayout.astro`）
+- `src/data/`：全卷目录数据（`books.ts`、`articles.ts`）
+- `src/content/translations/`：二期文章翻译正文集合（Markdown Frontmatter + 正文，构建后自动生成阅读页并在目录「备注」列展示）
 
 ## 本地开发命令
 
@@ -47,4 +55,4 @@ draft: false
 正文内容...
 ```
 
-构建后会自动出现在 `/translations/` 译文专栏，并在主索引表格对应行末尾显示「译文」链接。
+构建后会自动出现在 `/translations/` 译文专栏，并在主索引表格对应行「备注」列显示「完整翻译」或「大意翻译」链接。

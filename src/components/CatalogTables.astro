@@ -1,0 +1,18 @@
+---
+import BookTable from './BookTable.astro';
+import { ARTICLES } from '../data/articles';
+import { BOOKS } from '../data/books';
+import { getTranslationMap } from '../utils/translations';
+
+const translationMap = await getTranslationMap();
+---
+
+{
+  BOOKS.map((book) => (
+    <BookTable
+      book={book}
+      articles={ARTICLES.filter((a) => a.bookId === book.id)}
+      translationMap={translationMap}
+    />
+  ))
+}
