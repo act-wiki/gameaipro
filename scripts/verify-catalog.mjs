@@ -43,12 +43,6 @@ for (const book of BOOKS) {
       `Book ${book.id} index ${i} has chapter ${items[i].chapter}, expected ${i + 1}`,
     );
   }
-  for (const intro of book.introResources) {
-    assert(
-      isValidOfficialUrl(intro.url) && intro.url.endsWith('.pdf'),
-      `Invalid intro PDF URL in ${book.id}: ${intro.url}`,
-    );
-  }
 }
 
 const seenIds = new Set();
@@ -100,9 +94,6 @@ for (const a of ARTICLES) {
 
 assert(demoCount === 11, `Expected 11 demoCodeUrls, got ${demoCount}`);
 
-const introCount = BOOKS.reduce((sum, b) => sum + b.introResources.length, 0);
-assert(introCount === 9, `Expected 9 intro PDFs, got ${introCount}`);
-
 if (errors.length > 0) {
   console.error(`Catalog verification FAILED with ${errors.length} error(s):`);
   for (const err of errors) {
@@ -117,4 +108,3 @@ console.log(
   `  Books          : ${BOOKS.map((b) => `${b.id}=${expectedCounts[b.id]}`).join(', ')}`,
 );
 console.log(`  Demo code ZIPs : ${demoCount}`);
-console.log(`  Intro PDFs     : ${introCount}`);

@@ -26,7 +26,6 @@ const BADGES = [
 <BaseLayout
   title="GameAIPro 简明中文索引"
   description="本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。"
-  activeNav="catalog"
 >
   <h1 class="doc-title">GameAIPro 简明中文索引</h1>
 
@@ -49,53 +48,12 @@ const BADGES = [
     本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。
   </p>
 
-  <nav class="quick-nav" aria-label="卷册快速跳转">
-    {
-      BOOKS.map((book, idx) => (
-        <>
-          {idx > 0 && <span class="quick-nav-sep">·</span>}
-          <a href={`#${book.id}`}>
-            {book.title} ({book.chapterCount})
-          </a>
-        </>
-      ))
-    }
-    <span class="quick-nav-sep">·</span>
-    <a href="#qa">问答环节</a>
-    {
-      translationMap.size > 0 && (
-        <>
-          <span class="quick-nav-sep">·</span>
-          <a href={withBase('translations/')}>
-            译文专栏 ({translationMap.size})
-          </a>
-        </>
-      )
-    }
-  </nav>
-
   {
     BOOKS.map((book) => {
       const bookArticles = ARTICLES.filter((a) => a.bookId === book.id);
       return (
         <section id={book.id} class="book-section">
-          <div class="book-heading-row">
-            <h2>{book.title}</h2>
-            {book.introResources.length > 0 && (
-              <div class="book-intros">
-                {book.introResources.map((res) => (
-                  <a
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`${book.title} ${res.labelEn}`}
-                  >
-                    {res.labelZh}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
+          <h2>{book.title}</h2>
 
           <div class="table-wrap">
             <table class="catalog-table">
@@ -137,16 +95,21 @@ const BADGES = [
                             </a>
                           </>
                         )}
+                      </td>
+                      <td class="col-note">
                         {translation && (
                           <a
                             href={withBase(`translations/${translation.id}/`)}
                             class="trans-pill"
                           >
-                            译文
+                            {translation.data.translationType === 'full'
+                              ? '完整翻译'
+                              : '大意翻译'}
                           </a>
                         )}
+                        {translation && article.note ? ' ' : ''}
+                        {article.note ?? ''}
                       </td>
-                      <td class="col-note">{article.note ?? ''}</td>
                     </tr>
                   );
                 })}
