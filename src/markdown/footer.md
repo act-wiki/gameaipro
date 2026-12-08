@@ -8,7 +8,7 @@
   - 请提 [Issues](https://github.com/jskyzero/GameAIPro/issues) 或者 [Pull Requests](https://github.com/jskyzero/GameAIPro/pulls) 来合入。
 - 如何支持本项目？
   - 分享给身边的人。
-  - [点个 Star 吧！](https://github.com/jskyzero/GameAIPro)
+  - [点个 Star 吧！](https://github.com/act-wiki/gameaipro)
 
 Enjoy :)
 
