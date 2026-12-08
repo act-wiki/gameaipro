@@ -1,4 +1,4 @@
-# [GameAIPro 简明中文索引](https://gameaipro.jsky.wiki/)
+# GameAIPro 简明中文索引
 
 本站希望充当一个内容索引，帮助中文读者快速找到 GameAIPro 中自己感兴趣的文章。
 
